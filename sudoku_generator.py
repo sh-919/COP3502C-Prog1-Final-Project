@@ -134,8 +134,15 @@ class SudokuGenerator:
 
 	Return: None
     '''
-    def fill_box(self, row_start, col_start):
-        pass
+    def fill_box(self, row_start, col_start): #sara h.
+        box_size = int(self.box_length)
+        for i in range(box_size):
+            for j in range(box_size):
+                while True:
+                    num = random.randint(1, self.row_length)  
+                    if self.valid_in_box(row_start, col_start, num):
+                        self.board[row_start + i][col_start + j] = num
+                        break
     
     '''
     Fills the three boxes along the main diagonal of the board
@@ -144,8 +151,10 @@ class SudokuGenerator:
 	Parameters: None
 	Return: None
     '''
-    def fill_diagonal(self):
-        pass
+    def fill_diagonal(self): #sara h.
+        box_size = int(self.box_length)
+        for i in range(0, self.row_length, box_size):
+            self.fill_box(i, i)
 
     '''
     DO NOT CHANGE
