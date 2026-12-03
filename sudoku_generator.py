@@ -134,7 +134,7 @@ class SudokuGenerator:
 
 	Return: None
     '''
-    def fill_box(self, row_start, col_start): #sara h.
+    def fill_box(self, row_start, col_start): # Sara H.
         box_size = int(self.box_length)
         for i in range(box_size):
             for j in range(box_size):
@@ -151,7 +151,7 @@ class SudokuGenerator:
 	Parameters: None
 	Return: None
     '''
-    def fill_diagonal(self): #sara h.
+    def fill_diagonal(self): # Sara H.
         box_size = int(self.box_length)
         for i in range(0, self.row_length, box_size):
             self.fill_box(i, i)
@@ -229,6 +229,113 @@ class SudokuGenerator:
                     self.board[row][col] = 0
                     removed = True
             removed = False
+
+class Cell:
+    def __init__(self, value, row, col, screen): # Eva B.
+        pass
+
+    def set_cell_value(self, value): # Eva B.
+        pass
+
+    def set_sketched_value(self, value): # Eva B.
+        pass
+
+    def draw(self): # Rachel A.
+        pass
+
+
+class Board:
+    def __init__(self, width, height, screen, difficulty): # Rachel A.
+        pass
+
+    def draw(self): # Rachel A.
+        pass
+
+    def select(self, row, col): # Sara H.
+        if 0 <= row < self.rows and 0 <= col < self.cols:
+            if self.selected is not None:
+                prev_r, prev_c = self.selected
+                if self.cells[prev_r][prev_c] is not None and hasattr(self.cells[prev_r][prev_c], "selected"):
+                    self.cells[prev_r][prev_c].selected = False
+
+            self.selected = (row, col)
+            if self.cells[row][col] is not None and hasattr(self.cells[row][col], "selected"):
+                self.cells[row][col].selected = True
+
+    def click(self, x, y): # Sara H.
+        if 0 <= x < self.width and 0 <= y < self.board_height:
+            cell_width = self.width / self.cols
+            cell_height = self.board_height / self.rows
+            col = int(x // cell_width)
+            row = int(y // cell_height)
+            if 0 <= row < self.rows and 0 <= col < self.cols:
+                return (row, col)
+        return None
+
+    def clear(self): # Sara H.
+        if self.selected is None:
+            return
+        row, col = self.selected
+        if self.original_board[row][col] == 0:
+            cell = self.cells[row][col]
+            if cell is not None:
+                cell.set_cell_value(0)
+                cell.set_sketched_value(0)
+            self.board[row][col] = 0
+
+    def sketch(self, value): # Rachel A.
+        pass
+
+    def place_number(self, value): # Eva B.
+        pass
+
+    def reset_to_original(self): # Eva B.
+        pass
+
+    def is_full(self): # Eva B.
+        pass
+
+    def update_board(self): # Sara H.
+        self.board = [
+            [
+                self.cells[r][c].value if self.cells[r][c] is not None else self.board[r][c]
+                for c in range(self.cols)
+            ]
+            for r in range(self.rows)
+        ]
+
+    def find_empty(self): # Eva B.
+        pass
+
+    def check_board(self): # Sara H.
+        self.update_board()
+        valid_set = set(range(1, 10))
+
+        for r in range(self.rows):
+            if set(self.board[r]) != valid_set:
+                return False
+
+        for c in range(self.cols):
+            col_values = {self.board[r][c] for r in range(self.rows)}
+            if col_values != valid_set:
+                return False
+
+        for box_r in range(0, self.rows, 3):
+            for box_c in range(0, self.cols, 3):
+                box_values = {
+                    self.board[r][c]
+                    for r in range(box_r, box_r + 3)
+                    for c in range(box_c, box_c + 3)
+                }
+                if box_values != valid_set:
+                    return False
+
+        return True
+
+
+
+
+
 '''
 DO NOT CHANGE
 Provided for students
