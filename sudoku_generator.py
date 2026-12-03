@@ -22,7 +22,7 @@ class SudokuGenerator:
 	Return:
 	None
     '''
-    def __init__(self, row_length, removed_cells):
+    def __init__(self, row_length, removed_cells): # Sarah K.
         self.row_length = row_length
         self.removed_cells = removed_cells
         self.board = [[0 for i in range(self.row_length)] for i in range(self.row_length)]
@@ -34,7 +34,7 @@ class SudokuGenerator:
 	Parameters: None
 	Return: list[list]
     '''
-    def get_board(self):
+    def get_board(self): # Sarah K.
         return self.board
 
     '''
@@ -57,7 +57,7 @@ class SudokuGenerator:
 	
 	Return: boolean
     '''
-    def valid_in_row(self, row, num):
+    def valid_in_row(self, row, num): # Sarah K.
         for i in range(0, self.row_length):
             if self.board[row][i] == num:
                 return False
@@ -73,7 +73,7 @@ class SudokuGenerator:
 	
 	Return: boolean
     '''
-    def valid_in_col(self, col, num):
+    def valid_in_col(self, col, num): # Sarah K.
         for i in range(0, self.row_length):
             if self.board[i][col] == num:
                 return False
@@ -91,7 +91,7 @@ class SudokuGenerator:
 
 	Return: boolean
     '''
-    def valid_in_box(self, row_start, col_start, num):
+    def valid_in_box(self, row_start, col_start, num): # Sarah K.
         for i in range(0, 3):
             for j in range(0, 3):
                 if self.board[row_start + i][col_start + j] == num:
@@ -107,7 +107,7 @@ class SudokuGenerator:
 
 	Return: boolean
     '''
-    def is_valid(self, row, col, num):
+    def is_valid(self, row, col, num): # Sarah K.
         if row < 3:
             box_row_start = 0
         elif row < 6:
@@ -219,7 +219,7 @@ class SudokuGenerator:
 	Parameters: None
 	Return: None
     '''
-    def remove_cells(self):
+    def remove_cells(self): # Sarah K.
         removed = False
         for i in range(0, self.removed_cells):
             while removed == False:
@@ -257,7 +257,6 @@ class Board:
                 prev_r, prev_c = self.selected
                 if self.cells[prev_r][prev_c] is not None and hasattr(self.cells[prev_r][prev_c], "selected"):
                     self.cells[prev_r][prev_c].selected = False
-
             self.selected = (row, col)
             if self.cells[row][col] is not None and hasattr(self.cells[row][col], "selected"):
                 self.cells[row][col].selected = True
@@ -310,16 +309,13 @@ class Board:
     def check_board(self): # Sara H.
         self.update_board()
         valid_set = set(range(1, 10))
-
         for r in range(self.rows):
             if set(self.board[r]) != valid_set:
                 return False
-
         for c in range(self.cols):
             col_values = {self.board[r][c] for r in range(self.rows)}
             if col_values != valid_set:
                 return False
-
         for box_r in range(0, self.rows, 3):
             for box_c in range(0, self.cols, 3):
                 box_values = {
@@ -329,7 +325,6 @@ class Board:
                 }
                 if box_values != valid_set:
                     return False
-
         return True
 
 
