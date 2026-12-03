@@ -23,7 +23,10 @@ class SudokuGenerator:
 	None
     '''
     def __init__(self, row_length, removed_cells):
-        pass
+        self.row_length = row_length
+        self.removed_cells = removed_cells
+        self.board = [[0 for i in range(self.row_length)] for i in range(self.row_length)]
+        self.box_length = math.sqrt(self.row_length)
 
     '''
 	Returns a 2D python list of numbers which represents the board
@@ -32,7 +35,7 @@ class SudokuGenerator:
 	Return: list[list]
     '''
     def get_board(self):
-        pass
+        return self.board
 
     '''
 	Displays the board to the console
@@ -55,7 +58,10 @@ class SudokuGenerator:
 	Return: boolean
     '''
     def valid_in_row(self, row, num):
-        pass
+        for i in range(0, self.row_length):
+            if self.board[row][i] == num:
+                return False
+        return True
 
     '''
 	Determines if num is contained in the specified column (vertical) of the board
@@ -68,7 +74,10 @@ class SudokuGenerator:
 	Return: boolean
     '''
     def valid_in_col(self, col, num):
-        pass
+        for i in range(0, self.row_length):
+            if self.board[i][col] == num:
+                return False
+        return True
 
     '''
 	Determines if num is contained in the 3x3 box specified on the board
@@ -83,8 +92,11 @@ class SudokuGenerator:
 	Return: boolean
     '''
     def valid_in_box(self, row_start, col_start, num):
-        pass
-    
+        for i in range(0, 3):
+            for j in range(0, 3):
+                if self.board[row_start + i][col_start + j] == num:
+                    return False
+        return True
     '''
     Determines if it is valid to enter num at (row, col) in the board
     This is done by checking that num is unused in the appropriate, row, column, and box
@@ -96,7 +108,21 @@ class SudokuGenerator:
 	Return: boolean
     '''
     def is_valid(self, row, col, num):
-        pass
+        if row < 3:
+            box_row_start = 0
+        elif row < 6:
+            box_row_start = 3
+        else:
+            box_row_start = 6
+        if col < 3:
+            box_col_start = 0
+        elif col < 6:   
+            box_col_start = 3
+        else:
+            box_col_start = 6  
+        if self.valid_in_row(row, num) and self.valid_in_col(col, num) and self.valid_in_box(box_row_start, box_col_start, num):
+            return True
+        return False
 
     '''
     Fills the specified 3x3 box with values
@@ -185,8 +211,15 @@ class SudokuGenerator:
 	Return: None
     '''
     def remove_cells(self):
-        pass
-
+        removed = False
+        for i in range(0, self.removed_cells):
+            while removed == False:
+                row = random.randint(0, self.row_length - 1)
+                col = random.randint(0, self.row_length - 1)
+                if self.board[row][col] != 0:
+                    self.board[row][col] = 0
+                    removed = True
+            removed = False
 '''
 DO NOT CHANGE
 Provided for students
