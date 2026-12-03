@@ -15,8 +15,10 @@
 - SudokuGenerator is_valid - Sarah Klupp
 - SudokuGenerator fill_box - Sara Husain
 - SudokuGenerator fill_diagonal - Sara Husain
-- SudokuGenerator fill_values - Sara Husain
+- SudokuGenerator fill_remaining - PROVIDED
+- SudokuGenerator fill_values - PROVIDED
 - SudokuGenerator remove_cells - Sarah Klupp
+- SudokuGenerator generate_sudoku - PROVIDED
 - Cell _init_ - Eva Badger
 - Cell set_cell_value - Eva Badger
 - Cell set_sketched_value - Eva Badger
@@ -34,5 +36,3 @@
 - Board find_empty - Eva Badger
 - Board check_board - Sara Husain
 - Main - Rachel Abraham
-
-hi
