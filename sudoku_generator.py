@@ -233,13 +233,19 @@ class SudokuGenerator:
 
 class Cell:
     def __init__(self, value, row, col, screen): # Eva B.
-        pass
+        self.value = value
+        self.row = row
+        self.col = col
+        self.screen = screen
+        self.sketched_value = 0
+        self.selected = False
+        self.editable = (value == 0)
 
     def set_cell_value(self, value): # Eva B.
-        pass
+        self.value = value
 
     def set_sketched_value(self, value): # Eva B.
-        pass
+        self.sketched_value = value
 
     def draw(self): # Rachel A.
         cell_size = 60
@@ -282,7 +288,7 @@ class Board:
             line_width = 4 if i % 3 == 0 else 1
             pygame.draw.line(self.screen, (0, 0, 0), (0, i * cell_size), (self.width, i * cell_size), line_width)
             pygame.draw.line(self.screen, (0, 0, 0), (i * cell_size, 0), (i * cell_size, self.height), line_width)
-        fpr row in self.cells:
+        for row in self.cells:
             for cell in row:
                 cell.draw()
 
@@ -326,13 +332,29 @@ class Board:
             cell.set_sketched_value(value)
 
     def place_number(self, value): # Eva B.
-        pass
+        if seld.selected is None:
+            return
+        row, col = self.selected
+        cell = self.cells[row][col]
+
+        if cell.editable:
+            cell.set_cell_value(value)
+            cell.set_sketched_value(0)
+            self.board[row][col] = value
 
     def reset_to_original(self): # Eva B.
-        pass
+        for r in range(self.rows):
+            for c in range(self.cols):
+                self.cells[r][c].set_cell_value(self.original_board[r][c])
+                self.cells[r][c].set_sketched_value(0)
+        self.board = [row[:] for row in self.original_board]
 
     def is_full(self): # Eva B.
-        pass
+        for row in self.board:
+            for value in row:
+                if value == 0:
+                    return False
+        return True
 
     def update_board(self): # Sara H.
         self.board = [
@@ -344,7 +366,11 @@ class Board:
         ]
 
     def find_empty(self): # Eva B.
-        pass
+        for r in range(self.rows):
+            for c in range(self.cols):
+                if self.board[r][c] == 0:
+                    return (r, c)
+        return None
 
     def check_board(self): # Sara H.
         self.update_board()
