@@ -1,4 +1,4 @@
-import math,random
+import math,random,pygame
 
 """
 This was adapted from a GeeksforGeeks article "Program for Sudoku Generator" by Aarti_Rathi and Ankur Trisal
@@ -26,7 +26,7 @@ class SudokuGenerator:
         self.row_length = row_length
         self.removed_cells = removed_cells
         self.board = [[0 for i in range(self.row_length)] for i in range(self.row_length)]
-        self.box_length = math.sqrt(self.row_length)
+        self.box_length = int(math.sqrt(self.row_length))
 
     '''
 	Returns a 2D python list of numbers which represents the board
@@ -251,15 +251,19 @@ class Cell:
         cell_size = 60
         x = self.col * cell_size
         y = self.row * cell_size
+        try:
+            number_font = pygame.font.Font("PressStart2P.ttf", 20)
+            sketch_font = pygame.font.Font("PressStart2P.ttf", 15)
+        except FileNotFoundError:
+            number_font = pygame.font.Font(None, 45)
+            sketch_font = pygame.font.Font(None, 30)
         if self.value != 0:
-            font = pygame.font.Font(None, 45)
-            color = (0, 0, 0) if self.editable else (50, 90, 180)
-            text = font.render(str(self.value), True, color)
+            color = (124, 95, 173) if self.editable else (255, 255, 255)
+            text = number_font.render(str(self.value), True, color)
             text_rect = text.get_rect(center=(x + cell_size // 2, y + cell_size // 2))
             self.screen.blit(text, text_rect)
         elif self.sketched_value != 0:
-            font = pygame.font.Font(None, 30)
-            text = font.render(str(self.sketched_value), True, (128, 128, 128))
+            text = sketch_font.render(str(self.sketched_value), True, (162, 135, 173))
             self.screen.blit(text, (x + 6, y + 6))
         if self.selected:
             pygame.draw.rect(self.screen, (255, 0, 0), (x, y, cell_size, cell_size), 3)
@@ -274,6 +278,9 @@ class Board:
         self.height = height
         self.screen = screen
         self.difficulty = difficulty
+        self.rows = 9
+        self.cols = 9
+        self.board_height = 540
 
         diff_set = {"easy": 30, "medium": 40, "hard": 50}
         self.removed_cells = diff_set.get(difficulty, 30)
@@ -287,7 +294,7 @@ class Board:
         for i in range(10):
             line_width = 4 if i % 3 == 0 else 1
             pygame.draw.line(self.screen, (0, 0, 0), (0, i * cell_size), (self.width, i * cell_size), line_width)
-            pygame.draw.line(self.screen, (0, 0, 0), (i * cell_size, 0), (i * cell_size, self.height), line_width)
+            pygame.draw.line(self.screen, (0, 0, 0), (i * cell_size, 0), (i * cell_size, self.board_height), line_width)
         for row in self.cells:
             for cell in row:
                 cell.draw()
@@ -332,7 +339,7 @@ class Board:
             cell.set_sketched_value(value)
 
     def place_number(self, value): # Eva B.
-        if seld.selected is None:
+        if self.selected is None:
             return
         row, col = self.selected
         cell = self.cells[row][col]
